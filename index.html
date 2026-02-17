@@ -163,17 +163,6 @@
       letter-spacing: 1px;
       border-radius: 20px;
     }
-    .cursor-follower {
-      position: fixed;
-      width: 24px;
-      height: 24px;
-      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23e3d5b5" opacity="0.5"><path d="M12 2L15 9H22L16 14L19 21L12 16.5L5 21L8 14L2 9H9L12 2Z"/></svg>');
-      background-size: contain;
-      pointer-events: none;
-      z-index: 9999;
-      transition: transform 0.06s;
-      filter: drop-shadow(0 0 4px #aecfae);
-    }
     @media (max-width: 480px) {
       .container { padding: 1.5rem 1rem 1rem; border-radius: 30px; }
       .pixel-headline { font-size: 1rem; line-height: 1.5rem; }
@@ -220,7 +209,6 @@
     </div>
     <div class="footer-signature">brklndude &lt;3</div>
   </main>
-  <div class="cursor-follower" id="cursorFollower"></div>
   <script>
     let step = 0;
     let countdownActive = false;
@@ -281,15 +269,6 @@
       updateUIForStep(step);
     }
     btn.addEventListener('click', handleForgiveClick);
-    const follower = document.getElementById('cursorFollower');
-    if (follower) {
-      document.addEventListener('mousemove', (e) => {
-        requestAnimationFrame(() => {
-          follower.style.transform = `translate(${e.clientX - 12}px, ${e.clientY - 12}px)`;
-        });
-      });
-      document.addEventListener('touchstart', () => follower.style.opacity = '0');
-    }
     updateUIForStep(0);
   </script>
 </body>
